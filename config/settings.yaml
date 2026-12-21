@@ -1,0 +1,41 @@
+app:
+  name: workbuddy-pr-flow
+  description: PR flow test repository
+  version: 1.0.0
+  debug: false
+
+server:
+  host: localhost
+  port: 8080
+  timeout: 30
+  workers: 4
+
+database:
+  driver: postgres
+  host: localhost
+  port: 5432
+  name: prflow
+  pool_size: 10
+  ssl: true
+
+logging:
+  level: info
+  format: json
+  outputs:
+    - stdout
+    - file
+
+features:
+  pr_flow: true
+  auto_merge: false
+  notifications: true
+  audit_log: true
+
+environments:
+  - name: development
+    debug: true
+  - name: staging
+    debug: false
+  - name: production
+    debug: false
+    replicas: 3
